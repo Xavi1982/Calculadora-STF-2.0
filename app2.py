@@ -271,148 +271,148 @@ with tab2:
     # Costo adicionales
 
 
-with st.expander("➕ Costos adicionales (opcional)"):
-    st.caption("Podés sumar otros costos como diseño propio, prototipos, fallas, desgaste de la impresora, postprocesado, etc.")
-
-
-
-
-    costo_extra2 = st.number_input(
-        "Costos extra ($)",
-        min_value=0.0,
-        value=0.0,
-        step=100.0,
-        key="Extras_multi"
+    with st.expander("➕ Costos adicionales (opcional)"):
+        st.caption("Podés sumar otros costos como diseño propio, prototipos, fallas, desgaste de la impresora, postprocesado, etc.")
+    
+    
+    
+    
+        costo_extra2 = st.number_input(
+            "Costos extra ($)",
+            min_value=0.0,
+            value=0.0,
+            step=100.0,
+            key="Extras_multi"
+        )
+    
+    
+    st.divider()
+    
+    
+    # Margen de ganancia
+    
+    st.subheader("📈 Margen de ganancia")
+    
+    margen2 = st.slider(
+        "Margen de ganancia (%)",
+        min_value=0,
+        max_value=500,
+        value=30,
+        step=5,
+        help="Porcentaje de ganancia sobre el costo total.",
+        key="margen_multi"
     )
-
-
-st.divider()
-
-
-# Margen de ganancia
-
-st.subheader("📈 Margen de ganancia")
-
-margen2 = st.slider(
-    "Margen de ganancia (%)",
-    min_value=0,
-    max_value=500,
-    value=30,
-    step=5,
-    help="Porcentaje de ganancia sobre el costo total.",
-    key="margen_multi"
-)
-
-st.divider()
-
-# Resultados
-
-
-st.subheader("💰 Resumen de costos")
-
-
-costo_total2 = costo_total_tab2 + costo_electricidad2 + costo_extra2
-ganancia2 = costo_total2 * (margen2 / 100)
-precio_venta2 = costo_total2 + ganancia2
-
-
-c11, c12, c13 = st.columns(3)
-
-
-
-
-with c11:
-    st.metric(
-        label="Costo total",
-        value=f"${costo_total2:,.2f}",
-        help="Filamento + electricidad + extras",
+    
+    st.divider()
+    
+    # Resultados
+    
+    
+    st.subheader("💰 Resumen de costos")
+    
+    
+    costo_total2 = costo_total_tab2 + costo_electricidad2 + costo_extra2
+    ganancia2 = costo_total2 * (margen2 / 100)
+    precio_venta2 = costo_total2 + ganancia2
+    
+    
+    c11, c12, c13 = st.columns(3)
+    
+    
+    
+    
+    with c11:
+        st.metric(
+            label="Costo total",
+            value=f"${costo_total2:,.2f}",
+            help="Filamento + electricidad + extras",
+        )
+    
+    
+    
+    
+    with c12:
+        st.metric(
+            label="Ganancia",
+            value=f"${ganancia2:,.2f}",
+            delta=f"{margen2}% de margen",
+        )
+    
+    
+    
+    
+    with c13:
+        st.metric(
+            label="💵 Precio de venta",
+            value=f"${precio_venta2:,.2f}",
+        )
+    
+    
+    # Desglose visual
+    
+    
+    st.divider()
+    
+    
+    st.caption("📊 Porcentajes sobre el costo total")
+    
+    
+    
+    
+    
+    
+    if costo_total2 > 0:
+    
+    
+        desglose2 = {
+    
+    
+            "🧵 Filamento": costo_total_tab2,
+    
+    
+            "⚡ Electricidad": costo_electricidad2,
+    
+    
+            "➕ Extras": costo_extra2,
+    
+    
+        }
+    
+    
+        # Barras de progreso
+    
+    
+        for nombre, valor in desglose2.items():
+    
+    
+            porcentaje2 = (valor / costo_total2) * 100 if costo_total2 > 0 else 0
+    
+    
+            st.write(f"{nombre}: **${valor:,.2f}** ({porcentaje2:.1f}%)")
+    
+    
+            st.progress(porcentaje2 / 100)
+    
+    
+    else:
+    
+    
+        st.info("Ingresá valores para ver el desglose.")
+    
+    
+    st.divider()
+    st.caption(
+        "💡 Tip: Este precio no incluye tu tiempo de trabajo ni el desgaste de tu máquina "
+        "de las boquillas o la cama. Tampoco si hiciste el diseño ¡Consideralo en 'Costos adicionales'!"
     )
-
-
-
-
-with c12:
-    st.metric(
-        label="Ganancia",
-        value=f"${ganancia2:,.2f}",
-        delta=f"{margen2}% de margen",
-    )
-
-
-
-
-with c13:
-    st.metric(
-        label="💵 Precio de venta",
-        value=f"${precio_venta2:,.2f}",
-    )
-
-
-# Desglose visual
-
-
-st.divider()
-
-
-st.caption("📊 Porcentajes sobre el costo total")
-
-
-
-
-
-
-if costo_total2 > 0:
-
-
-    desglose2 = {
-
-
-        "🧵 Filamento": costo_total_tab2,
-
-
-        "⚡ Electricidad": costo_electricidad2,
-
-
-        "➕ Extras": costo_extra2,
-
-
-    }
-
-
-    # Barras de progreso
-
-
-    for nombre, valor in desglose2.items():
-
-
-        porcentaje2 = (valor / costo_total2) * 100 if costo_total2 > 0 else 0
-
-
-        st.write(f"{nombre}: **${valor:,.2f}** ({porcentaje2:.1f}%)")
-
-
-        st.progress(porcentaje2 / 100)
-
-
-else:
-
-
-    st.info("Ingresá valores para ver el desglose.")
-
-
-st.divider()
-st.caption(
-    "💡 Tip: Este precio no incluye tu tiempo de trabajo ni el desgaste de tu máquina "
-    "de las boquillas o la cama. Tampoco si hiciste el diseño ¡Consideralo en 'Costos adicionales'!"
-)
-
-
-
-
-
-
-
-
+    
+    
+    
+    
+    
+    
+    
+    
 
 
 
